@@ -1,0 +1,8 @@
+db yedeği alma işlemi dbyi birkaç sn lockluyor. ondan dolayı okumada hata vermiş.
+kilit varsa 5000ms yi WAL olarak değiştirildi
+429 sent sayılıyodu
+retry-after de pendingde kalıyo
+eposta küçük harfe çevriliyo
+mesai SLA utc ye göre hesaplanıyo(hem sl hem bot kapanış saati)
+kvkk için tel no kaldırıldı
+crm de yeniden dene eklendi

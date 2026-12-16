@@ -83,3 +83,28 @@ NextReach ekibinin geliştirme için yazdığı sahte Hasat. `npm start` ile API
 | `GET /__test/requests` | Gelen `/v1` istekleri ve gönderilen webhook'lar |
 
 `/__test/config` alanları: `rateLimit: {limit, windowMs}`; `force429: {count, retryAfter}` (sıradaki `count` adet `POST /v1/leads` 429 alır); `dropResponses: n` (sıradaki n kayıt oluşur ama cevap gönderilmeden bağlantı kesilir); `failCreates: {status, message, count}` (`POST /v1/leads` bu durumla reddedilir, `count` yoksa kapatılana kadar; `null` kapatır); `webhookUrl`; `webhookDelayMs`; `webhookDuplicates: true` (her olay iki kez); `maxPageSize`.
+
+## cURL örnekleri
+
+NextReach API'sinin çalıştığını doğrulama ve örnek talep oluşturma:
+
+```sh
+curl -i http://localhost:3000/api/health
+
+curl -i -X POST http://localhost:3000/api/leads \
+  -H 'Content-Type: application/json' \
+  -d '{"name":"Örnek Kişi","email":"ornek@example.com","message":"Ürün hakkında bilgi rica ederim","urgent":false,"consent":false}'
+```
+
+Yerel sahte Hasat CRM'e talep gönderme ve kayıtları listeleme:
+
+```sh
+curl -i -X POST http://localhost:4010/v1/leads \
+  -H 'Authorization: Bearer hasat-dev-key' \
+  -H 'Content-Type: application/json' \
+  -H 'Idempotency-Key: demo-001' \
+  -d '{"full_name":"Örnek Kişi","email":"ornek@example.com","external_ref":"demo-001","note":"Örnek talep"}'
+
+curl -i 'http://localhost:4010/v1/leads?limit=20' \
+  -H 'Authorization: Bearer hasat-dev-key'
+```
